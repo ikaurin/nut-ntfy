@@ -1,0 +1,15 @@
+services:
+  nut-ntfy:
+    build: .
+    container_name: nut-ntfy
+    restart: unless-stopped
+    # host network needed to reach NUT server on the host's localhost
+    # remove if connecting to a remote NUT server by IP
+    network_mode: host
+    env_file: .env
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f nut_monitor.py || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
